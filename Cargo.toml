@@ -1,0 +1,30 @@
+[workspace]
+members = ["core"]
+
+[package]
+name = "nine-lives"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Firmware for the M5Stack Cardputer (ESP32-S3)"
+
+[[bin]]
+name = "nine-lives"
+harness = false # no built-in test runner on the device (it also stops rust-analyzer errors)
+
+[profile.release]
+opt-level = "s"
+
+[profile.dev]
+debug = true    # symbols do not increase the size on flash
+opt-level = "z"
+
+[dependencies]
+cardputer-idf = { path = "../cardputer-rs/cardputer-idf" }
+esp-idf-svc = "0.53" # same version as cardputer-idf; a direct dependency so build.rs gets the ESP-IDF settings
+esp32-nimble = "0.13.0"
+log = "0.4"
+nine-lives-core = { path = "core" } # everything that is not hardware
+
+[build-dependencies]
+embuild = "0.33"

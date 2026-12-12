@@ -1,0 +1,7 @@
+# ESP-IDF partition table for the 8 MB flash. espflash writes it when flashing
+# (runner in .cargo/config.toml). The default table gives the app only 1 MB, too small for Wi-Fi + Bluetooth.
+# nvs is where the Arduino version had it, with the same size, so its settings and Wi-Fi networks are still found.
+# Name,   Type, SubType, Offset,   Size
+nvs,      data, nvs,     0x9000,   0x5000,
+phy_init, data, phy,     0xf000,   0x1000,
+factory,  app,  factory, 0x10000,  0x3F0000,
