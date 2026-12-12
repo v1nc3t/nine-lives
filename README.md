@@ -34,7 +34,7 @@ The code is in two crates:
 - `core/`: the screens, the UI framework and the logic, without any hardware code. It also runs on a PC, so it can be tested without a Cardputer.
   - `core/src/ui/`: the UI framework (see below).
   - `core/src/screens/`: the screens. To build a new page, write a view for it and put it in `PAGES` in `home.rs`.
-  - `src/modules/theme.rs`: the color themes. It belongs to this crate too; `core/src/lib.rs` points to it.
+  - `core/src/theme.rs`: the color themes.
   - `core/src/device.rs`: the `Device` trait, all that the screens need from the hardware.
 - `src/`: the firmware, only hardware code.
   - `main.rs`: the main loop. `board.rs`: the `Device` trait for the Cardputer, with `wifi.rs`, `bluetooth.rs`, `sd.rs` and `flash.rs` behind it.

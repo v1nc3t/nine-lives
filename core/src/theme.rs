@@ -1,5 +1,4 @@
 //! Color themes. The accent color is used for frames, the selected row, the cursor and the page bar.
-//! Part of `nine-lives-core` (see core/src/lib.rs), so it has no hardware code and also runs on a PC.
 
 use crate::ui::{Color, rgb};
 
