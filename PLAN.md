@@ -1,6 +1,6 @@
 # Nine Lives
  
-Firmware for the M5Stack Cardputer (ESP32-S3), written in C++.
+Firmware for the M5Stack Cardputer (ESP32-S3), written in Rust.
  
 Nine apps in one pocket device: a password vault, 2FA codes, notes, voice memos, a habit tracker with checklist, a focus timer, a cat you grow, a private messenger, and a phone call pager. Most of it works offline. A small pixel cat shows what the device is doing.
  
@@ -31,7 +31,7 @@ Each module is one issue, and the bullet points inside it are its tasks. Order: 
 ---
  
 ## 0. Core (shared by all modules) 
-[x] Project setup: build system (PlatformIO), M5Cardputer library, folders, CI build
+[x] Project setup: build system (Cargo), cardputer-rs library, folders
 [x] Main menu: list of modules, keyboard navigation, status bar (time, battery, Wi-Fi, Bluetooth, USB)
 [x] Keyboard input: key events, key repeat, shift/ctrl, text input box
 [x] UI parts: lists, dialogs, text editor, scrolling, fonts for the small screen
