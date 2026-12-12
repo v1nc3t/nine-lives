@@ -1,0 +1,49 @@
+# ESP-IDF settings (the Rust version of menuconfig). Changes apply after `cargo clean`.
+
+# The whole app runs in the main task: screens, files, the GIF decoder (the default is 3K)
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=16384
+CONFIG_ESP_SYSTEM_EVENT_TASK_STACK_SIZE=4096
+CONFIG_FREERTOS_IDLE_TASK_STACKSIZE=4096
+# For threads you spawn; better to set it per thread with std::thread::Builder::stack_size
+CONFIG_PTHREAD_TASK_STACK_SIZE_DEFAULT=4096
+
+# Logs and stdin over the USB-C port. The default console is UART0 on G43/G44,
+# and on the Cardputer those pins are the speaker/mic clock and the IR LED.
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+
+# The StampS3 has 8 MB of flash. The partition table (partitions.csv) is not set here:
+# espflash writes it (runner in .cargo/config.toml). ESP-IDF would look for the file in its
+# own build folder under target/, not in this one.
+CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
+
+# The CPU starts at full speed for the boot animation; power.rs slows it down after that
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+
+# Battery: the chip goes into light sleep by itself whenever no task has work for a few ms ("tickless idle").
+# The tick is 1 ms, as with the default of 10 ms it would have to be idle for too long first.
+CONFIG_PM_ENABLE=y
+CONFIG_FREERTOS_USE_TICKLESS_IDLE=y
+CONFIG_FREERTOS_HZ=1000
+CONFIG_FREERTOS_IDLE_TIME_BEFORE_SLEEP=3
+# ... but not while a computer is connected: light sleep cuts the USB connection (logs and flashing)
+CONFIG_USJ_NO_AUTO_LS_ON_CONNECTION=y
+# ... and the Bluetooth radio sleeps between its messages, timed by the main crystal (there is no 32 kHz one)
+CONFIG_BT_CTRL_MODEM_SLEEP=y
+CONFIG_BT_CTRL_MODEM_SLEEP_MODE_1=y
+CONFIG_BT_CTRL_LPCLK_SEL_MAIN_XTAL=y
+CONFIG_BT_CTRL_MAIN_XTAL_PU_DURING_LIGHT_SLEEP=y
+
+# Bluetooth: NimBLE, much smaller than the default stack (Bluedroid). One phone at a time,
+# and its keys are kept in flash.
+CONFIG_BT_ENABLED=y
+CONFIG_BT_BLE_ENABLED=y
+CONFIG_BT_BLUEDROID_ENABLED=n
+CONFIG_BT_NIMBLE_ENABLED=y
+CONFIG_BT_NIMBLE_NVS_PERSIST=y
+CONFIG_BT_NIMBLE_MAX_CONNECTIONS=1
+# Our callbacks (src/bluetooth.rs) run in its task
+CONFIG_BT_NIMBLE_HOST_TASK_STACK_SIZE=6144
+
+# SD card: file names longer than 8.3, in UTF-8 like Rust strings
+CONFIG_FATFS_LFN_HEAP=y
+CONFIG_FATFS_API_ENCODING_UTF_8=y

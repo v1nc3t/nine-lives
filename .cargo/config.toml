@@ -1,0 +1,22 @@
+# For the code in core/, which runs on this PC (Linux) instead of the Cardputer: `cargo +stable pc-test` and `cargo +stable pc-screens`
+[alias]
+pc-test = "test --target x86_64-unknown-linux-gnu -p nine-lives-core"
+pc-screens = "run --target x86_64-unknown-linux-gnu -p nine-lives-core --example screenshots"
+
+[build]
+target = "xtensa-esp32s3-espidf" # the Cardputer's chip (ESP32-S3) running ESP-IDF
+
+[target.'cfg(target_os = "espidf")']
+linker = "ldproxy"
+# `cargo run` flashes the device and shows its output. espflash uses its own partition table unless told otherwise.
+runner = "espflash flash --monitor --partition-table partitions.csv"
+rustflags = ["--cfg", "espidf_time64"]
+
+[unstable]
+build-std = ["std", "panic_abort"] # there is no prebuilt std for this target, so cargo builds it
+
+[env]
+MCU = "esp32s3"
+ESP_IDF_VERSION = "v5.5.3"
+# "global" reuses the ESP-IDF download (~2 GB) in ~/.espressif that cardputer-rs already made
+ESP_IDF_TOOLS_INSTALL_DIR = "global"

@@ -1,0 +1,4 @@
+# The ESP32-S3 has an Xtensa CPU, which normal Rust cannot build for yet.
+# "esp" is the toolchain that `espup install` puts in place for it.
+[toolchain]
+channel = "esp"

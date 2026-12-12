@@ -1,0 +1,14 @@
+[package]
+name = "nine-lives-core"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Screens, UI framework and logic of nine lives, without hardware code, so it also runs on a PC"
+
+[dependencies]
+cardputer-core = { path = "../../cardputer-rs/cardputer-core" } # the keyboard's key map
+embedded-graphics = "0.8.2"
+gif = "0.14"
+
+[dev-dependencies]
+png = "0.18"
