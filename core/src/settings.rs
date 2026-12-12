@@ -1,7 +1,7 @@
 //! The user's settings. Each is a small number, so saving and loading them is the same for all of them.
 
 use crate::sound::SOUNDS;
-use crate::theme::{THEMES, Theme};
+use crate::theme::{THEMES, Theme, theme_count};
 use crate::ui::{Color, rgb};
 
 pub const BRIGHTNESS_MIN: u8 = 1; // never fully off, so the screen can't be lost
@@ -94,7 +94,7 @@ impl Settings {
             "sleep" => self.sleep = up_to(TIMEOUT_MAX.into()),
             "deepsleep" => self.deep_sleep = up_to(TIMEOUT_MAX.into()),
             "timezone" => self.timezone = up_to(TIMEZONE_MAX.into()),
-            "theme" => self.theme = up_to(THEMES.len() - 1),
+            "theme" => self.theme = up_to(theme_count() - 1),
             "led" => self.led = up_to(LEVEL_MAX.into()),
             "ledcolor" => self.led_color = up_to(LED_COLORS.len() - 1),
             "sound" => self.sound = value != 0,
@@ -150,7 +150,7 @@ impl Settings {
 
     /// Also switches the LED to the theme's color.
     pub fn cycle_theme(&mut self, by: i8) {
-        self.theme = cycle(self.theme, by, THEMES.len());
+        self.theme = cycle(self.theme, by, theme_count());
         if let Some(color) = LED_COLORS.iter().position(|(name, _)| *name == self.theme().led_color) {
             self.led_color = color as u8;
         }

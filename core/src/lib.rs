@@ -11,6 +11,7 @@ pub mod screens;
 pub mod settings;
 pub mod shell;
 pub mod sound;
+#[path = "../../src/modules/theme.rs"]
 pub mod theme;
 pub mod ui;
 pub mod wifi;

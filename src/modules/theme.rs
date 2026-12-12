@@ -1,4 +1,5 @@
 //! Color themes. The accent color is used for frames, the selected row, the cursor and the page bar.
+//! Part of `nine-lives-core` (see core/src/lib.rs), so it has no hardware code and also runs on a PC.
 
 use crate::ui::{Color, rgb};
 
@@ -12,6 +13,7 @@ pub struct Theme {
 }
 
 impl Theme {
+    /// The color, ready for the screen.
     pub fn accent(&self) -> Color {
         rgb(self.color)
     }
@@ -29,3 +31,7 @@ pub const THEMES: &[Theme] = &[
     Theme { name: "yellow", color: 0xFFD000, led_color: "yellow" },
     Theme { name: "white", color: 0xFFFFFF, led_color: "white" },
 ];
+
+pub fn theme_count() -> usize {
+    THEMES.len()
+}
